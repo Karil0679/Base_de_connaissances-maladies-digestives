@@ -1,0 +1,21 @@
+% Tests locaux du groupe 4 (cas fictifs) - a lancer avec : swipl tests_groupe4.pl
+:- consult(maladies_digestives).
+
+% cas_test(Nom, SymptomesSaisis, MaladieAttendue)
+cas_test(gastro_1,    [diarrhee_aigue, vomissements, fievre],                         gastro_enterite_aigue).
+cas_test(cholera_1,   [diarrhee_aqueuse_abondante, selles_eau_de_riz],                cholera).
+cas_test(ulcere_1,    [douleur_epigastrique, prise_ains],                             ulcere_gastroduodenal).
+cas_test(rgo_1,       [pyrosis, regurgitations_acides],                               rgo).
+cas_test(hepatite_1,  [ictere, urines_foncees, selles_decolorees],                    hepatite_virale_a).
+cas_test(append_1,    [douleur_fosse_iliaque_droite, fievre, nausees],                appendicite_aigue).
+cas_test(lithiase_1,  [douleur_hypochondre_droit, nausees, apres_repas_gras],         lithiase_biliaire).
+cas_test(cholecyst_1, [douleur_hypochondre_droit, fievre, signe_de_murphy],           cholecystite_aigue).
+
+lancer_tests :-
+    forall(cas_test(Nom, Symptomes, Attendue),
+           ( nouveau_patient,
+             forall(member(S, Symptomes), ajouter(S)),
+             (   hypothese(Attendue, _)
+             ->  format("OK    ~w~n", [Nom])
+             ;   format("ECHEC ~w (attendu : ~w)~n", [Nom, Attendue]) ) )),
+    nouveau_patient.
